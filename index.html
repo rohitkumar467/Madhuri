@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="hi-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dil Ki Baat, Madhuri</title>
+<meta name="claude:search" content="A Hinglish confession page where a heartfelt message unfolds one line at a time. The visitor taps a button to reveal each line, then a large heart appears with floating petals. A soft, romantic digital love letter.">
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Lora:ital@0;1&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:1.2rem;background:radial-gradient(circle at 50% 20%,#fff1ec,#ffc2cf 55%,#e887a8);color:#5a1533;font:1.2rem/1.7 Lora,Georgia,serif;text-align:center;overflow-x:hidden}
+main{position:relative;z-index:1;width:min(520px,100%);min-height:min(560px,88vh);display:flex;flex-direction:column;justify-content:center;align-items:center;gap:1.6rem;padding:2.5rem 1.5rem;background:#fffaf6e6;border-radius:28px;box-shadow:0 30px 70px #8a1c4a44}
+h1{font:600 clamp(2.6rem,11vw,3.8rem)/1.2 'Dancing Script',cursive;color:#c2255c}
+#line{min-height:7em;display:flex;align-items:center;justify-content:center;font-size:1.4rem;font-style:italic}
+#line.in{animation:in 1s}
+@keyframes in{from{opacity:0;transform:translateY(16px);filter:blur(6px)}}
+#heart{width:130px;fill:#e0336b;animation:beat 1.4s ease-in-out infinite}
+#heart.small{width:64px}
+@keyframes beat{15%{transform:scale(1.12)}30%{transform:scale(1)}45%{transform:scale(1.08)}60%{transform:scale(1)}}
+button{font:1.1rem Lora,serif;background:#c2255c;color:#fff;border:0;border-radius:99px;padding:.8rem 2.2rem;cursor:pointer;box-shadow:0 8px 24px #c2255c66}
+button:focus-visible{outline:3px solid #5a1533;outline-offset:3px}
+.petal{position:fixed;top:-30px;width:16px;height:22px;background:#f26d96;border-radius:80% 0 80% 0;opacity:.75;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translate(70px,110vh) rotate(540deg)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}.petal{display:none}}
+</style>
+</head>
+<body>
+<main>
+  <svg id="heart" class="small" viewBox="0 0 32 29" aria-hidden="true"><path d="M16 29C7 22 0 16 0 8.5 0 3.8 3.8 0 8.3 0c3.2 0 6 1.8 7.7 4.6C17.7 1.8 20.500 0 23.700 0 28.200 0 32 3.800 32 8.500 32 16 25 22 16 29z"/></svg>
+  <h1>Madhuri</h1>
+  <p id="line" class="in" aria-live="polite">Ek baat hai, jo sirf tumhare liye hai...</p>
+  <button id="next">Suno na</button>
+</main>
+<script>
+const lines=[
+ "Main tumse kuch kehna chahta tha, par kabhi keh nahi paya.",
+ "Kai baar socha, lafz hothon tak aaye, aur phir wahin ruk gaye.",
+ "Jab tumhe muskurate dekhta hoon na, mera dil khush ho jata hai.",
+ "Tum mujhe bahut pyaari lagti ho.",
+ "I like you, from the deepest part of my heart. ❤",
+ "Jawab ki koi jaldi nahi. Tum jo bhi mehsoos karo, main uski izzat karunga.<br>— Rohit"
+];
+const line=document.getElementById('line'),btn=document.getElementById('next'),heart=document.getElementById('heart');let i=0;
+function petal(){const p=document.createElement('i');p.className='petal';p.style.left=Math.random()*100+'vw';p.style.animationDuration=5+Math.random()*5+'s';document.body.append(p);setTimeout(()=>p.remove(),10000)}
+function show(){line.innerHTML=lines[i];line.classList.remove('in');void line.offsetWidth;line.classList.add('in');
+  heart.classList.toggle('small',i<4);
+  if(i===4)for(let k=0;k<45;k++)setTimeout(petal,k*80);
+  btn.textContent=i===lines.length-1?'Phir se padho':'Aage...'}
+btn.onclick=()=>{i=btn.textContent==='Phir se padho'?0:btn.textContent==='Suno na'?0:i+1;show()};
+setInterval(()=>{if(!document.hidden)petal()},900);
+</script>
+</body>
+</html>
